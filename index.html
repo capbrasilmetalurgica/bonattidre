@@ -1283,6 +1283,14 @@
                             <label>Pesquisar</label>
                             <input type="text" id="extratoBusca" placeholder="Descrição..." oninput="gerarExtrato()">
                         </div>
+                        <div class="form-group">
+                            <label>Valor mín.</label>
+                            <input type="number" step="0.01" id="extratoValorMin" placeholder="R$ 0,00" oninput="gerarExtrato()" style="width:110px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Valor máx.</label>
+                            <input type="number" step="0.01" id="extratoValorMax" placeholder="R$ 0,00" oninput="gerarExtrato()" style="width:110px;">
+                        </div>
                     </div>
                 </div>
                 <div class="dashboard-grid" style="margin-bottom:16px;" id="extratoResumo"></div>
@@ -1407,6 +1415,14 @@
                             <option value="11">Novembro</option><option value="12">Dezembro</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label>Valor mín.</label>
+                        <input type="number" step="0.01" id="filtroValorMinReceber" placeholder="R$ 0,00" oninput="atualizarTabelaPendentesReceber()" style="width:110px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor máx.</label>
+                        <input type="number" step="0.01" id="filtroValorMaxReceber" placeholder="R$ 0,00" oninput="atualizarTabelaPendentesReceber()" style="width:110px;">
+                    </div>
                 </div>
             </div>
 
@@ -1509,6 +1525,14 @@
                             <option value="09">Setembro</option><option value="10">Outubro</option>
                             <option value="11">Novembro</option><option value="12">Dezembro</option>
                         </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor mín.</label>
+                        <input type="number" step="0.01" id="filtroValorMinPagar" placeholder="R$ 0,00" oninput="atualizarTabelaPendentesPagar()" style="width:110px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor máx.</label>
+                        <input type="number" step="0.01" id="filtroValorMaxPagar" placeholder="R$ 0,00" oninput="atualizarTabelaPendentesPagar()" style="width:110px;">
                     </div>
                 </div>
             </div>
@@ -1630,6 +1654,14 @@
                             <option value="vencimento_asc">Vencimento (mais antiga)</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label>Valor mín.</label>
+                        <input type="number" step="0.01" id="filtroValorMinRecebida" placeholder="R$ 0,00" oninput="atualizarTabelaRecebidas()" style="width:110px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor máx.</label>
+                        <input type="number" step="0.01" id="filtroValorMaxRecebida" placeholder="R$ 0,00" oninput="atualizarTabelaRecebidas()" style="width:110px;">
+                    </div>
                 </div>
             </div>
 
@@ -1731,6 +1763,14 @@
                             <option value="vencimento_desc">Vencimento (mais recente)</option>
                             <option value="vencimento_asc">Vencimento (mais antiga)</option>
                         </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor mín.</label>
+                        <input type="number" step="0.01" id="filtroValorMinPaga" placeholder="R$ 0,00" oninput="atualizarTabelaPagas()" style="width:110px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor máx.</label>
+                        <input type="number" step="0.01" id="filtroValorMaxPaga" placeholder="R$ 0,00" oninput="atualizarTabelaPagas()" style="width:110px;">
                     </div>
                 </div>
             </div>
@@ -3236,7 +3276,7 @@
     const carregarEmpresasDebounced = debounce(() => carregarEmpresas(), 350);
 
     // ── PERSISTÊNCIA DE FILTROS ──────────────────────────────────────────────
-    const _FILTER_IDS = ["filtroClienteReceber", "filtroEmpresaReceber", "filtroAnoReceber", "filtroMesReceber", "filtroFornecedorPagar", "filtroCategoriaPagar", "filtroEmpresaPagar", "filtroAnoPagar", "filtroMesPagar", "filtroAnoRecebida", "filtroMesRecebida", "filtroClienteRecebida", "filtroEmpresaRecebida", "filtroAnoPaga", "filtroMesPaga", "filtroFornecedorPaga", "filtroEmpresaPaga", "filtroEmpresaRelReceber", "filtroAnoRelReceber", "filtroMesRelReceber", "filtroDialRelReceber", "filtroEmpresaRelPagar", "filtroAnoRelPagar", "filtroMesRelPagar", "filtroDialRelPagar", "filtroEmpresaDFC", "filtroAnoDFC", "filtroEmpresaDRE", "filtroAnoDRE", "filtroMesDRE", "modoDRE", "filtroMesCalendario", "filtroAnoCalendario", "extratoFiltrobancoId", "extratoFiltroAno", "extratoFiltroMes", "filtroEmpresaFCP", "filtroAnoFCP", "filtroEmpresaAnaliseCat", "dashFiltroAno", "dashFiltroMes"];
+    const _FILTER_IDS = ["filtroClienteReceber", "filtroEmpresaReceber", "filtroAnoReceber", "filtroMesReceber", "filtroValorMinReceber", "filtroValorMaxReceber", "filtroFornecedorPagar", "filtroCategoriaPagar", "filtroEmpresaPagar", "filtroAnoPagar", "filtroMesPagar", "filtroValorMinPagar", "filtroValorMaxPagar", "filtroAnoRecebida", "filtroMesRecebida", "filtroClienteRecebida", "filtroEmpresaRecebida", "filtroValorMinRecebida", "filtroValorMaxRecebida", "filtroAnoPaga", "filtroMesPaga", "filtroFornecedorPaga", "filtroEmpresaPaga", "filtroValorMinPaga", "filtroValorMaxPaga", "filtroEmpresaRelReceber", "filtroAnoRelReceber", "filtroMesRelReceber", "filtroDialRelReceber", "filtroEmpresaRelPagar", "filtroAnoRelPagar", "filtroMesRelPagar", "filtroDialRelPagar", "filtroEmpresaDFC", "filtroAnoDFC", "filtroEmpresaDRE", "filtroAnoDRE", "filtroMesDRE", "modoDRE", "filtroMesCalendario", "filtroAnoCalendario", "extratoFiltrobancoId", "extratoFiltroAno", "extratoFiltroMes", "extratoValorMin", "extratoValorMax", "filtroEmpresaFCP", "filtroAnoFCP", "filtroEmpresaAnaliseCat", "dashFiltroAno", "dashFiltroMes"];
 
     function _filtroKey(id) {
         const user = usuarioAtual ? usuarioAtual.email : 'guest';
@@ -4215,10 +4255,14 @@
         const filtroEmpresa = document.getElementById('filtroEmpresaReceber');
         const filtroAno = document.getElementById('filtroAnoReceber');
         const filtroMes = document.getElementById('filtroMesReceber');
+        const filtroValorMin = document.getElementById('filtroValorMinReceber');
+        const filtroValorMax = document.getElementById('filtroValorMaxReceber');
         if (filtroCliente && filtroCliente.value) filtrado = filtrado.filter(c => c.cliente_id == filtroCliente.value);
         if (filtroEmpresa && filtroEmpresa.value) filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c.data_vencimento && c.data_vencimento.startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c.data_vencimento && c.data_vencimento.includes('-' + filtroMes.value + '-'));
+        if (filtroValorMin && filtroValorMin.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) >= parseFloat(filtroValorMin.value));
+        if (filtroValorMax && filtroValorMax.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) <= parseFloat(filtroValorMax.value));
 
         // Calcular totais
         const hoje = new Date(); hoje.setHours(0,0,0,0);
@@ -4370,11 +4414,15 @@
         const filtroEmpresa = document.getElementById('filtroEmpresaPagar');
         const filtroAno = document.getElementById('filtroAnoPagar');
         const filtroMes = document.getElementById('filtroMesPagar');
+        const filtroValorMin = document.getElementById('filtroValorMinPagar');
+        const filtroValorMax = document.getElementById('filtroValorMaxPagar');
         if (filtroFornecedor && filtroFornecedor.value) filtrado = filtrado.filter(c => c.fornecedor_id == filtroFornecedor.value);
         if (filtroCategoria && filtroCategoria.value) filtrado = filtrado.filter(c => c.categoria_id == filtroCategoria.value);
         if (filtroEmpresa && filtroEmpresa.value) filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c.data_vencimento && c.data_vencimento.startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c.data_vencimento && c.data_vencimento.includes('-' + filtroMes.value + '-'));
+        if (filtroValorMin && filtroValorMin.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) >= parseFloat(filtroValorMin.value));
+        if (filtroValorMax && filtroValorMax.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) <= parseFloat(filtroValorMax.value));
 
         // Lançamentos mais recentes primeiro (novos lançamentos aparecem no topo da lista)
         filtrado = [...filtrado].sort((a, b) => b.id - a.id);
@@ -4637,9 +4685,13 @@
         const filtroAno = document.getElementById('filtroAnoRecebida');
         const filtroMes = document.getElementById('filtroMesRecebida');
         const filtroDia = document.getElementById('filtroDialRecebida');
+        const filtroValorMin = document.getElementById('filtroValorMinRecebida');
+        const filtroValorMax = document.getElementById('filtroValorMaxRecebida');
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c.data_recebimento && c.data_recebimento.startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c.data_recebimento && c.data_recebimento.includes('-' + filtroMes.value + '-'));
         if (filtroDia && filtroDia.value) filtrado = filtrado.filter(c => c.data_recebimento && c.data_recebimento.endsWith('-' + filtroDia.value));
+        if (filtroValorMin && filtroValorMin.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) >= parseFloat(filtroValorMin.value));
+        if (filtroValorMax && filtroValorMax.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) <= parseFloat(filtroValorMax.value));
 
         const ordenar = document.getElementById('ordenarRecebida');
         const modoOrdenar = ordenar ? ordenar.value : 'recebimento_desc';
@@ -4709,9 +4761,13 @@
         const filtroAno = document.getElementById('filtroAnoPaga');
         const filtroMes = document.getElementById('filtroMesPaga');
         const filtroDia = document.getElementById('filtroDiaPaga');
+        const filtroValorMin = document.getElementById('filtroValorMinPaga');
+        const filtroValorMax = document.getElementById('filtroValorMaxPaga');
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.includes('-' + filtroMes.value + '-'));
         if (filtroDia && filtroDia.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.endsWith('-' + filtroDia.value));
+        if (filtroValorMin && filtroValorMin.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) >= parseFloat(filtroValorMin.value));
+        if (filtroValorMax && filtroValorMax.value !== '') filtrado = filtrado.filter(c => parseFloat(c.valor || 0) <= parseFloat(filtroValorMax.value));
 
         const ordenar = document.getElementById('ordenarPaga');
         const modoOrdenar = ordenar ? ordenar.value : 'pagamento_desc';
@@ -6670,6 +6726,10 @@
         const anoFiltro     = (document.getElementById('extratoFiltroAno')||{}).value||'';
         const mesFiltro     = (document.getElementById('extratoFiltroMes')||{}).value||'';
         const busca         = ((document.getElementById('extratoBusca')||{}).value||'').toLowerCase();
+        const valorMinEl    = document.getElementById('extratoValorMin');
+        const valorMaxEl    = document.getElementById('extratoValorMax');
+        const valorMin      = (valorMinEl && valorMinEl.value !== '') ? parseFloat(valorMinEl.value) : null;
+        const valorMax      = (valorMaxEl && valorMaxEl.value !== '') ? parseFloat(valorMaxEl.value) : null;
         const recebidas = dadosCache.contasRecebidas || [];
         const pagas     = dadosCache.contasPagas     || [];
 
@@ -6684,13 +6744,19 @@
             const data = c.data_recebimento || ''; if (!data) return;
             if (!bancoIdsSet.has(String(c.banco_id))) return;
             if (busca && !(c.descricao||'').toLowerCase().includes(busca)) return;
-            todosMovimentos.push({ data, tipo:'credito', valor: parseFloat(c.valor||0) });
+            const v = parseFloat(c.valor||0);
+            if (valorMin !== null && v < valorMin) return;
+            if (valorMax !== null && v > valorMax) return;
+            todosMovimentos.push({ data, tipo:'credito', valor: v });
         });
         pagas.forEach(c => {
             const data = c.data_pagamento || ''; if (!data) return;
             if (!bancoIdsSet.has(String(c.banco_id))) return;
             if (busca && !(c.descricao||'').toLowerCase().includes(busca)) return;
-            todosMovimentos.push({ data, tipo:'debito', valor: parseFloat(c.valor||0) });
+            const v = parseFloat(c.valor||0);
+            if (valorMin !== null && v < valorMin) return;
+            if (valorMax !== null && v > valorMax) return;
+            todosMovimentos.push({ data, tipo:'debito', valor: v });
         });
 
         // Saldo inicial "registrado" dos bancos filtrados
