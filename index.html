@@ -383,6 +383,30 @@
         .form-group label {
             font-weight: 500;
             margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .btn-cadastro-rapido {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--cor-primaria);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+        }
+        .btn-cadastro-rapido:hover {
+            filter: brightness(1.1);
         }
 
         .form-group input,
@@ -425,26 +449,38 @@
             margin-bottom: 0;
         }
 
-        .select-pesquisa-input {
-            width: 100%;
-            padding: 7px 10px;
-            border: 1px solid var(--cor-borda);
-            border-bottom: none;
-            border-radius: 5px 5px 0 0;
-            font-size: 12.5px;
-            font-family: inherit;
-            background: #fafafa;
-            color: #555;
-            box-sizing: border-box;
+        .combo-wrapper {
+            position: relative;
         }
-        .select-pesquisa-input:focus {
-            outline: none;
-            border-color: var(--cor-primaria);
+        .combo-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            max-height: 220px;
+            overflow-y: auto;
             background: #fff;
+            border: 1px solid var(--cor-borda);
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
         }
-        .select-pesquisa-input + select {
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
+        .combo-option {
+            padding: 9px 12px;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .combo-option:hover,
+        .combo-option.combo-option-ativa {
+            background: rgba(255, 122, 66, 0.12);
+        }
+        .combo-option-vazia {
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #999;
+            font-style: italic;
         }
 
         .form-actions {
@@ -2697,7 +2733,7 @@
                 <div class="form-section-title">👤 Cliente e Descrição</div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Cliente*</label>
+                        <label>Cliente* <span class="btn-cadastro-rapido" title="Cadastrar novo cliente" onclick="abrirCadastroRapido('cliente', 'clienteReceber')">+</span></label>
                         <select id="clienteReceber" required>
                             <option value="">Selecione...</option>
                         </select>
@@ -2709,7 +2745,7 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Empresa</label>
+                        <label>Empresa <span class="btn-cadastro-rapido" title="Cadastrar nova empresa" onclick="abrirCadastroRapido('empresa', 'empresaReceber')">+</span></label>
                         <select id="empresaReceber">
                             <option value="">Selecione...</option>
                         </select>
@@ -2806,13 +2842,13 @@
                 <div class="form-section-title">🏭 Fornecedor e Categoria</div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Fornecedor*</label>
+                        <label>Fornecedor* <span class="btn-cadastro-rapido" title="Cadastrar novo fornecedor" onclick="abrirCadastroRapido('fornecedor', 'fornecedorPagar')">+</span></label>
                         <select id="fornecedorPagar" required>
                             <option value="">Selecione...</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Categoria*</label>
+                        <label>Categoria* <span class="btn-cadastro-rapido" title="Cadastrar nova categoria" onclick="abrirCadastroRapido('categoria', 'categoriaPagar')">+</span></label>
                         <select id="categoriaPagar" required onchange="preencherSubcategoriasPagar()">
                             <option value="">Selecione...</option>
                         </select>
@@ -2820,7 +2856,7 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Subcategoria</label>
+                        <label>Subcategoria <span class="btn-cadastro-rapido" title="Cadastrar nova subcategoria" onclick="abrirCadastroRapido('subcategoria', 'subcategoriaPagar')">+</span></label>
                         <select id="subcategoriaPagar">
                             <option value="">Selecione a categoria primeiro...</option>
                         </select>
@@ -2832,7 +2868,7 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Empresa</label>
+                        <label>Empresa <span class="btn-cadastro-rapido" title="Cadastrar nova empresa" onclick="abrirCadastroRapido('empresa', 'empresaPagar')">+</span></label>
                         <select id="empresaPagar">
                             <option value="">Selecione...</option>
                         </select>
@@ -3395,7 +3431,43 @@
     // ────────────────────────────────────────────────────────────────────────
 
 
-    // ── SELECTS PESQUISÁVEIS (filtra as opções conforme você digita) ─────────
+    // ── CADASTRO RÁPIDO (botão + ao lado dos selects) ─────────────────────────
+    // Guarda qual select deve receber o item recém-criado quando o cadastro
+    // rápido (Fornecedor/Categoria/Subcategoria/Empresa/Cliente) é salvo.
+    let _comboQuickAddAlvo = null;
+
+    function abrirCadastroRapido(tipo, selectId) {
+        _comboQuickAddAlvo = { tipo, selectId };
+        if (tipo === 'fornecedor') { openModalFornecedor(); return; }
+        if (tipo === 'categoria') { openModalCategoria(); return; }
+        if (tipo === 'empresa') { openModalEmpresa(); return; }
+        if (tipo === 'cliente') { openModalCliente(); return; }
+        if (tipo === 'subcategoria') {
+            const catSelect = document.getElementById('categoriaPagar');
+            if (!catSelect || !catSelect.value) {
+                alert('Selecione uma categoria antes de cadastrar uma subcategoria.');
+                _comboQuickAddAlvo = null;
+                return;
+            }
+            openModalSubcategoria();
+            document.getElementById('subcategoriaCategoriaPai').value = catSelect.value;
+        }
+    }
+
+    // Chamado pelas funções salvarFornecedor/salvarCategoria/etc. após recarregar
+    // a lista, para selecionar automaticamente o item recém-criado no select
+    // que abriu o cadastro rápido.
+    function _aplicarCadastroRapido(tipo, resultado) {
+        if (!_comboQuickAddAlvo || _comboQuickAddAlvo.tipo !== tipo) return;
+        const novoId = Array.isArray(resultado) && resultado[0] ? resultado[0].id : null;
+        const alvo = document.getElementById(_comboQuickAddAlvo.selectId);
+        if (novoId && alvo) {
+            if (tipo === 'subcategoria') preencherSubcategoriasPagar();
+            alvo.value = novoId;
+            alvo.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        _comboQuickAddAlvo = null;
+    }
     const _SELECTS_PESQUISAVEIS = [
         // Fornecedor
         'fornecedorPagar', 'filtroFornecedorPagar', 'editLancFornecedor', 'filtroFornecedorPaga',
@@ -3413,28 +3485,99 @@
         'bancoRecebimentoConfirm', 'bancoPagamentoConfirm', 'extratoFiltrobancoId', 'filtroBancoRecebida', 'filtroBancoPaga'
     ];
 
-    function _filtrarOpcoesSelect(input, select) {
-        const termo = input.value.trim().toLowerCase();
-        Array.from(select.options).forEach(opt => {
-            if (!opt.value) { opt.hidden = false; return; } // mantém sempre "Selecione.../Todos"
-            opt.hidden = termo ? !opt.textContent.toLowerCase().includes(termo) : false;
-        });
-    }
-
+    // Transforma o <select> num combobox: um único campo de texto que já
+    // filtra as opções ao digitar, sem precisar de caixa de busca separada.
+    // O <select> original continua existindo (só fica invisível) para que
+    // todo o resto do sistema (que lê/grava .value nele) funcione sem mudanças.
     function tornarSelectPesquisavel(id) {
         const select = document.getElementById(id);
-        if (!select || select.dataset.pesquisavel) return; // já configurado
-        select.dataset.pesquisavel = '1';
+        if (!select || select.dataset.combobox) return; // já configurado
+        select.dataset.combobox = '1';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'combo-wrapper';
+
         const input = document.createElement('input');
         input.type = 'text';
-        input.placeholder = '🔎 Pesquisar...';
-        input.className = 'select-pesquisa-input';
+        input.className = 'combo-input';
+        const optVazia = Array.from(select.options).find(o => o.value === '');
+        input.placeholder = optVazia ? optVazia.textContent : 'Selecione...';
         input.autocomplete = 'off';
-        input.addEventListener('input', () => _filtrarOpcoesSelect(input, select));
-        // Limpa a pesquisa quando o select fecha com um valor escolhido, pra não
-        // ficar filtro "preso" da próxima vez que a lista carregar de novo
-        select.addEventListener('change', () => { input.value = ''; _filtrarOpcoesSelect(input, select); });
-        select.parentNode.insertBefore(input, select);
+
+        const dropdown = document.createElement('div');
+        dropdown.className = 'combo-dropdown';
+
+        select.parentNode.insertBefore(wrapper, select);
+        wrapper.appendChild(input);
+        wrapper.appendChild(dropdown);
+        wrapper.appendChild(select);
+
+        // Esconde o select nativo mas mantém funcional (mesmos .value/.options
+        // que todo o resto do código já usa)
+        select.style.position = 'absolute';
+        select.style.width = '1px';
+        select.style.height = '1px';
+        select.style.opacity = '0';
+        select.style.pointerEvents = 'none';
+        select.tabIndex = -1;
+
+        function renderDropdown(termo) {
+            const t = (termo || '').trim().toLowerCase();
+            dropdown.innerHTML = '';
+            let algum = false;
+            Array.from(select.options).forEach(opt => {
+                if (!opt.value) return; // não lista "Selecione.../Todos" no dropdown
+                if (t && !opt.textContent.toLowerCase().includes(t)) return;
+                const item = document.createElement('div');
+                item.className = 'combo-option';
+                item.textContent = opt.textContent;
+                item.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    select.value = opt.value;
+                    input.value = opt.textContent;
+                    dropdown.style.display = 'none';
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                dropdown.appendChild(item);
+                algum = true;
+            });
+            if (!algum) {
+                const vazio = document.createElement('div');
+                vazio.className = 'combo-option-vazia';
+                vazio.textContent = 'Nenhum resultado';
+                dropdown.appendChild(vazio);
+            }
+            dropdown.style.display = 'block';
+        }
+
+        input.addEventListener('focus', () => renderDropdown(input.value === _textoOpcaoAtual(select) ? '' : input.value));
+        input.addEventListener('input', () => renderDropdown(input.value));
+        input.addEventListener('blur', () => {
+            // pequeno delay pra o mousedown da opção disparar antes do dropdown sumir
+            setTimeout(() => {
+                dropdown.style.display = 'none';
+                input.value = _textoOpcaoAtual(select);
+            }, 150);
+        });
+
+        // Sincroniza o texto exibido sempre que o .value do select for alterado
+        // por código (editarX(), abrir modal, resposta do cadastro rápido etc.)
+        const nativoValueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get() { return nativoValueDesc.get.call(select); },
+            set(v) {
+                nativoValueDesc.set.call(select, v);
+                input.value = _textoOpcaoAtual(select);
+            }
+        });
+
+        input.value = _textoOpcaoAtual(select);
+    }
+
+    function _textoOpcaoAtual(select) {
+        const opt = Array.from(select.options).find(o => o.value === select.value);
+        return (opt && opt.value) ? opt.textContent : '';
     }
 
     function inicializarSelectsPesquisaveis() {
@@ -3791,6 +3934,7 @@
             showAlert('Categoria salva com sucesso!', 'alertCategorias', 'success');
             closeModal('modalCategoria');
             await carregarCategorias();
+            _aplicarCadastroRapido('categoria', resultado);
         } else {
             showAlert('Erro ao salvar categoria. Verifique a conexão.', 'alertCategorias', 'error');
         }
@@ -3907,6 +4051,7 @@
             showAlert('Subcategoria salva com sucesso!', 'alertSubcategorias', 'success');
             closeModal('modalSubcategoria');
             await carregarSubcategorias();
+            _aplicarCadastroRapido('subcategoria', resultado);
         } else {
             showAlert('Erro ao salvar subcategoria. Verifique a conexão.', 'alertSubcategorias', 'error');
         }
@@ -4141,6 +4286,7 @@
             showAlert('Fornecedor salvo com sucesso!', 'alertFornecedores', 'success');
             closeModal('modalFornecedor');
             await carregarFornecedores();
+            _aplicarCadastroRapido('fornecedor', resultado);
         }
     }
 
@@ -4262,6 +4408,7 @@
             showAlert('Cliente salvo com sucesso!', 'alertClientes', 'success');
             closeModal('modalCliente');
             await carregarClientes();
+            _aplicarCadastroRapido('cliente', resultado);
         }
     }
 
@@ -4385,6 +4532,7 @@
             showAlert('Empresa salva com sucesso!', 'alertEmpresas', 'success');
             closeModal('modalEmpresa');
             await carregarEmpresas();
+            _aplicarCadastroRapido('empresa', resultado);
         }
     }
 
