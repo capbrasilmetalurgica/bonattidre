@@ -3326,9 +3326,26 @@
     }
 
     function verificarLogin() {
-        // Nunca pular a tela de login — sempre exibir ao abrir o sistema
-        localStorage.removeItem('cap_usuario');
-        localStorage.removeItem('cap_lembrar');
+        // Se "Lembrar-me" foi marcado num login anterior, entra direto.
+        // Caso contrário (ou se o usuário nunca marcou), exige login normalmente.
+        const lembrar = localStorage.getItem('cap_lembrar');
+        const salvo = localStorage.getItem('cap_usuario');
+
+        if (lembrar === 'true' && salvo) {
+            try {
+                usuarioAtual = JSON.parse(salvo);
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainContainer').classList.add('active');
+                document.getElementById('userGreeting').textContent = `Bem-vindo, ${usuarioAtual.nome}!`;
+                carregarDadosIniciais();
+                return;
+            } catch (e) {
+                // Dado salvo corrompido — cai para o login normal
+                localStorage.removeItem('cap_usuario');
+                localStorage.removeItem('cap_lembrar');
+            }
+        }
+
         document.getElementById('loginScreen').style.display = 'flex';
         document.getElementById('mainContainer').classList.remove('active');
     }
