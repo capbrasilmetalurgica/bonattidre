@@ -261,6 +261,30 @@
             margin-bottom: 10px;
         }
 
+        .menu-section-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+        .menu-section-arrow {
+            display: inline-block;
+            font-size: 10px;
+            transition: transform 0.15s ease;
+        }
+        .menu-section-arrow.colapsada {
+            transform: rotate(-90deg);
+        }
+        .menu-section-itens {
+            overflow: hidden;
+            max-height: 1000px;
+            transition: max-height 0.2s ease;
+        }
+        .menu-section-itens.colapsada {
+            max-height: 0;
+        }
+
         .logout-btn {
             display: flex;
             align-items: center;
@@ -378,6 +402,49 @@
             outline: none;
             border-color: var(--cor-primaria);
             box-shadow: 0 0 5px rgba(255, 122, 66, 0.3);
+        }
+
+        /* Checkboxes e radios não devem herdar o estilo de input de texto
+           (senão viram uma caixa gigante de 100% de largura, desalinhada) */
+        .form-group input[type="checkbox"],
+        .form-group input[type="radio"] {
+            width: auto;
+            padding: 0;
+            border: none;
+            margin: 0;
+            vertical-align: middle;
+        }
+        .form-group label:has(> input[type="checkbox"]),
+        .form-group label:has(> input[type="radio"]),
+        .form-group label.checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .select-pesquisa-input {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid var(--cor-borda);
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            font-size: 12.5px;
+            font-family: inherit;
+            background: #fafafa;
+            color: #555;
+            box-sizing: border-box;
+        }
+        .select-pesquisa-input:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            background: #fff;
+        }
+        .select-pesquisa-input + select {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
         }
 
         .form-actions {
@@ -906,38 +973,54 @@
         
         <div class="menu-item active" onclick="showPage('dashboard')">📊 Dashboard</div>
 
-        <div class="menu-section">
-            <div class="menu-section-title">Cadastros</div>
-            <div class="menu-item" onclick="showPage('categorias')">📁 Categorias</div>
-            <div class="menu-item" onclick="showPage('subcategorias')">🏷️ Subcategorias</div>
-            <div class="menu-item" onclick="showPage('produtos')">📦 Produtos</div>
-            <div class="menu-item" onclick="showPage('fornecedores')">🏭 Fornecedores</div>
-            <div class="menu-item" onclick="showPage('clientes')">👥 Clientes</div>
-            <div class="menu-item" onclick="showPage('bancos')">🏦 Bancos</div>
-            <div class="menu-item" onclick="showPage('empresas')">🏢 Empresas</div>
+        <div class="menu-section" data-menu-section="lancamentos">
+            <div class="menu-section-title menu-section-toggle" onclick="toggleMenuSection('lancamentos')">
+                <span class="menu-section-arrow" id="setaMenu-lancamentos">▾</span> Lançamentos
+            </div>
+            <div class="menu-section-itens" id="itensMenu-lancamentos">
+                <div class="menu-item" onclick="showPage('lancar-receber')">📥 Lançar Contas a Receber</div>
+                <div class="menu-item" onclick="showPage('lancar-pagar')">📤 Lançar Contas a Pagar</div>
+            </div>
         </div>
 
-        <div class="menu-section">
-            <div class="menu-section-title">Lançamentos</div>
-            <div class="menu-item" onclick="showPage('lancar-receber')">📥 Lançar Contas a Receber</div>
-            <div class="menu-item" onclick="showPage('lancar-pagar')">📤 Lançar Contas a Pagar</div>
+        <div class="menu-section" data-menu-section="consultas">
+            <div class="menu-section-title menu-section-toggle" onclick="toggleMenuSection('consultas')">
+                <span class="menu-section-arrow" id="setaMenu-consultas">▾</span> Consultas
+            </div>
+            <div class="menu-section-itens" id="itensMenu-consultas">
+                <div class="menu-item" onclick="showPage('contas-recebidas')">✅ Contas Recebidas</div>
+                <div class="menu-item" onclick="showPage('contas-pagas')">✅ Contas Pagas</div>
+                <div class="menu-item" onclick="showPage('calendario')">📅 Calendário</div>
+            </div>
         </div>
 
-        <div class="menu-section">
-            <div class="menu-section-title">Consultas</div>
-            <div class="menu-item" onclick="showPage('contas-recebidas')">✅ Contas Recebidas</div>
-            <div class="menu-item" onclick="showPage('contas-pagas')">✅ Contas Pagas</div>
-            <div class="menu-item" onclick="showPage('calendario')">📅 Calendário</div>
+        <div class="menu-section" data-menu-section="analises">
+            <div class="menu-section-title menu-section-toggle" onclick="toggleMenuSection('analises')">
+                <span class="menu-section-arrow" id="setaMenu-analises">▾</span> Análises
+            </div>
+            <div class="menu-section-itens" id="itensMenu-analises">
+                <div class="menu-item" onclick="showPage('relatorio-receber')">📈 Resumo Recebimentos</div>
+                <div class="menu-item" onclick="showPage('relatorio-pagar')">📉 Resumo Pagamentos</div>
+                <div class="menu-item" onclick="showPage('dfc')">💹 DFC</div>
+                <div class="menu-item" onclick="showPage('dre')">📊 DRE</div>
+                <div class="menu-item" onclick="showPage('analise-categorias')">🔎 Análise de Categorias</div>
+                <div class="menu-item" onclick="showPage('fcp')">🔮 Fluxo Projetado</div>
+            </div>
         </div>
 
-        <div class="menu-section">
-            <div class="menu-section-title">Análises</div>
-            <div class="menu-item" onclick="showPage('relatorio-receber')">📈 Resumo Recebimentos</div>
-            <div class="menu-item" onclick="showPage('relatorio-pagar')">📉 Resumo Pagamentos</div>
-            <div class="menu-item" onclick="showPage('dfc')">💹 DFC</div>
-            <div class="menu-item" onclick="showPage('dre')">📊 DRE</div>
-            <div class="menu-item" onclick="showPage('analise-categorias')">🔎 Análise de Categorias</div>
-            <div class="menu-item" onclick="showPage('fcp')">🔮 Fluxo Projetado</div>
+        <div class="menu-section" data-menu-section="cadastros">
+            <div class="menu-section-title menu-section-toggle" onclick="toggleMenuSection('cadastros')">
+                <span class="menu-section-arrow" id="setaMenu-cadastros">▾</span> Cadastros
+            </div>
+            <div class="menu-section-itens" id="itensMenu-cadastros">
+                <div class="menu-item" onclick="showPage('categorias')">📁 Categorias</div>
+                <div class="menu-item" onclick="showPage('subcategorias')">🏷️ Subcategorias</div>
+                <div class="menu-item" onclick="showPage('produtos')">📦 Produtos</div>
+                <div class="menu-item" onclick="showPage('fornecedores')">🏭 Fornecedores</div>
+                <div class="menu-item" onclick="showPage('clientes')">👥 Clientes</div>
+                <div class="menu-item" onclick="showPage('bancos')">🏦 Bancos</div>
+                <div class="menu-item" onclick="showPage('empresas')">🏢 Empresas</div>
+            </div>
         </div>
 
               </div><!-- fim sidebar-menu -->
@@ -2589,7 +2672,7 @@
                     <input type="number" id="saldoInicialBanco" step="0.01" value="0" required>
                 </div>
                 <div class="form-group">
-                    <label>
+                    <label class="checkbox-label">
                         <input type="checkbox" id="ativoBanco" checked> Ativo
                     </label>
                 </div>
@@ -2620,8 +2703,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Descrição*</label>
-                        <input type="text" id="descricaoReceber" required placeholder="Ex: Venda de produtos">
+                        <label>Descrição</label>
+                        <input type="text" id="descricaoReceber" placeholder="Ex: Venda de produtos">
                     </div>
                 </div>
                 <div class="form-row">
@@ -2743,8 +2826,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Descrição*</label>
-                        <input type="text" id="descricaoPagar" required placeholder="Ex: Compra de mercadorias">
+                        <label>Descrição</label>
+                        <input type="text" id="descricaoPagar" placeholder="Ex: Compra de mercadorias">
                     </div>
                 </div>
                 <div class="form-row">
@@ -2869,8 +2952,8 @@
                 </select>
             </div>
             <div class="form-group">
-                <label>Descrição*</label>
-                <input type="text" id="lancRapidoDescricao" required>
+                <label>Descrição</label>
+                <input type="text" id="lancRapidoDescricao">
             </div>
             <div class="form-row">
                 <div class="form-group">
@@ -3036,7 +3119,7 @@
                 <textarea id="descricaoCategoria" rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label><input type="checkbox" id="ativoCategoria" checked> Ativo</label>
+                <label class="checkbox-label"><input type="checkbox" id="ativoCategoria" checked> Ativo</label>
             </div>
             <div class="form-actions">
                 <button type="submit" class="btn btn-success">Salvar</button>
@@ -3068,7 +3151,7 @@
                 <textarea id="descricaoSubcategoria" rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label><input type="checkbox" id="ativoSubcategoria" checked> Ativo</label>
+                <label class="checkbox-label"><input type="checkbox" id="ativoSubcategoria" checked> Ativo</label>
             </div>
             <div class="form-actions">
                 <button type="submit" class="btn btn-success">Salvar</button>
@@ -3100,7 +3183,7 @@
                 <textarea id="descricaoProduto" rows="3"></textarea>
             </div>
             <div class="form-group">
-                <label>
+                <label class="checkbox-label">
                     <input type="checkbox" id="ativoProduto" checked>
                     Ativo
                 </label>
@@ -3141,7 +3224,7 @@
                 <textarea id="enderecoFornecedor" rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label>
+                <label class="checkbox-label">
                     <input type="checkbox" id="ativoFornecedor" checked>
                     Ativo
                 </label>
@@ -3182,7 +3265,7 @@
                 <textarea id="enderecoCliente" rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label>
+                <label class="checkbox-label">
                     <input type="checkbox" id="ativoCliente" checked>
                     Ativo
                 </label>
@@ -3223,7 +3306,7 @@
                 <textarea id="enderecoEmpresa" rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label>
+                <label class="checkbox-label">
                     <input type="checkbox" id="ativoEmpresa" checked>
                     Ativo
                 </label>
@@ -3312,12 +3395,84 @@
     // ────────────────────────────────────────────────────────────────────────
 
 
+    // ── SELECTS PESQUISÁVEIS (filtra as opções conforme você digita) ─────────
+    const _SELECTS_PESQUISAVEIS = [
+        // Fornecedor
+        'fornecedorPagar', 'filtroFornecedorPagar', 'editLancFornecedor', 'filtroFornecedorPaga',
+        // Categoria
+        'categoriaProduto', 'categoriaPagar', 'filtroCategoriaPagar', 'editLancCategoria', 'lancDRECategoria',
+        // Subcategoria
+        'subcategoriaPagar', 'subcategoriaCategoriaPai',
+        // Cliente
+        'clienteReceber', 'editLancCliente', 'filtroClienteReceber', 'filtroClienteRecebida',
+        // Empresa
+        'empresaReceber', 'empresaPagar', 'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRecebida',
+        'filtroEmpresaPaga', 'editLancEmpresa', 'lancDREEmpresa', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar',
+        'filtroEmpresaDFC', 'filtroEmpresaDRE', 'filtroEmpresaFCP', 'filtroEmpresaAnaliseCat',
+        // Banco
+        'bancoRecebimentoConfirm', 'bancoPagamentoConfirm', 'extratoFiltrobancoId', 'filtroBancoRecebida', 'filtroBancoPaga'
+    ];
+
+    function _filtrarOpcoesSelect(input, select) {
+        const termo = input.value.trim().toLowerCase();
+        Array.from(select.options).forEach(opt => {
+            if (!opt.value) { opt.hidden = false; return; } // mantém sempre "Selecione.../Todos"
+            opt.hidden = termo ? !opt.textContent.toLowerCase().includes(termo) : false;
+        });
+    }
+
+    function tornarSelectPesquisavel(id) {
+        const select = document.getElementById(id);
+        if (!select || select.dataset.pesquisavel) return; // já configurado
+        select.dataset.pesquisavel = '1';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = '🔎 Pesquisar...';
+        input.className = 'select-pesquisa-input';
+        input.autocomplete = 'off';
+        input.addEventListener('input', () => _filtrarOpcoesSelect(input, select));
+        // Limpa a pesquisa quando o select fecha com um valor escolhido, pra não
+        // ficar filtro "preso" da próxima vez que a lista carregar de novo
+        select.addEventListener('change', () => { input.value = ''; _filtrarOpcoesSelect(input, select); });
+        select.parentNode.insertBefore(input, select);
+    }
+
+    function inicializarSelectsPesquisaveis() {
+        _SELECTS_PESQUISAVEIS.forEach(tornarSelectPesquisavel);
+    }
+
+    // ── SUBMENUS RETRÁTEIS DA BARRA LATERAL ───────────────────────────────────
+    function toggleMenuSection(id) {
+        const itens = document.getElementById('itensMenu-' + id);
+        const seta = document.getElementById('setaMenu-' + id);
+        if (!itens || !seta) return;
+        const colapsando = !itens.classList.contains('colapsada');
+        itens.classList.toggle('colapsada', colapsando);
+        seta.classList.toggle('colapsada', colapsando);
+        try { localStorage.setItem('cap_menu_colapsado_' + id, colapsando ? '1' : '0'); } catch(e) {}
+    }
+
+    function restaurarEstadoMenuLateral() {
+        ['lancamentos', 'consultas', 'analises', 'cadastros'].forEach(id => {
+            let colapsado = '0';
+            try { colapsado = localStorage.getItem('cap_menu_colapsado_' + id) || '0'; } catch(e) {}
+            if (colapsado === '1') {
+                const itens = document.getElementById('itensMenu-' + id);
+                const seta = document.getElementById('setaMenu-' + id);
+                if (itens) itens.classList.add('colapsada');
+                if (seta) seta.classList.add('colapsada');
+            }
+        });
+    }
+
     // INICIALIZAÇÃO
     document.addEventListener('DOMContentLoaded', function() {
         verificarLogin();
         inicializarPing();
         preencherAnos();
         preencherDias();
+        inicializarSelectsPesquisaveis();
+        restaurarEstadoMenuLateral();
     });
 
     // LOGIN
@@ -3566,12 +3721,19 @@
     function atualizarSelectCategorias() {
         // IDs de todos os selects que recebem lista de categorias
         const ids = ['categoriaProduto', 'categoriaPagar', 'filtroCategoriaPagar', 'editLancCategoria'];
+        // Nos selects de DESPESA (contas a pagar), não faz sentido listar categorias de receita
+        const idsSomenteDespesa = ['categoriaPagar', 'filtroCategoriaPagar'];
+        const gruposReceita = ['RECEITA_BRUTA', 'RECEITA_FINANCEIRA', 'OUTRAS_RECEITAS', 'DEDUCOES'];
         ids.forEach(id => {
             const select = document.getElementById(id);
             if (!select) return;
             const valorAtual = select.value;
             select.innerHTML = '<option value="">Selecione...</option>';
-            dadosCache.categorias.filter(c => c.ativo !== false).forEach(cat => {
+            let lista = dadosCache.categorias.filter(c => c.ativo !== false);
+            if (idsSomenteDespesa.includes(id)) {
+                lista = lista.filter(c => !gruposReceita.includes(c.grupo_dre));
+            }
+            lista.forEach(cat => {
                 const opt = document.createElement('option');
                 opt.value = cat.id;
                 opt.textContent = cat.nome;
@@ -4930,6 +5092,19 @@
         }
     }
 
+    // Remove do select as opções de categoria cujo Grupo DRE é de receita
+    // (usado nas telas de despesa/contas a pagar, onde categoria de receita não se aplica)
+    function _removerCategoriasReceitaDoSelect(selectId) {
+        const select = document.getElementById(selectId);
+        if (!select) return;
+        const gruposReceita = ['RECEITA_BRUTA', 'RECEITA_FINANCEIRA', 'OUTRAS_RECEITAS', 'DEDUCOES'];
+        Array.from(select.options).forEach(opt => {
+            if (!opt.value) return;
+            const cat = dadosCache.categorias.find(c => c.id == opt.value);
+            if (cat && gruposReceita.includes(cat.grupo_dre)) opt.remove();
+        });
+    }
+
     function editarLancamento(id, tipo) {
         atualizarSelectClientes();
         atualizarSelectFornecedores();
@@ -4958,6 +5133,7 @@
             const conta = dadosCache.contasPagas.find(c => c.id === id)
                        || dadosCache.contasPagar.find(c => c.id === id);
             if (!conta) return;
+            _removerCategoriasReceitaDoSelect('editLancCategoria');
             document.getElementById('editLancId').value = id;
             document.getElementById('editLancTipo').value = 'contas_a_pagar';
             document.getElementById('editLancTituloModal').textContent = 'Editar Lançamento a Pagar';
@@ -9928,8 +10104,8 @@
                 <select id="editLancEmpresa"><option value="">Selecione...</option></select>
             </div>
             <div class="form-group">
-                <label>Descrição*</label>
-                <input type="text" id="editLancDescricao" required>
+                <label>Descrição</label>
+                <input type="text" id="editLancDescricao">
             </div>
             <div class="form-row">
                 <div class="form-group">
